@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-accent-gold: #E6B65C;
+  --color-accent-gold-dim: #D4A045;
+  --color-ivory: #FDFBF7;
+}
+
+body {
+  font-family: var(--font-inter), sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-playfair), serif;
+}
+
+/* Custom scrollbar hiding */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Sacred Shimmer Animation */
+@keyframes sacred-shimmer {
+  0% { transform: translateX(-150%) skewX(-20deg); }
+  20% { transform: translateX(150%) skewX(-20deg); } /* Fast sweep */
+  100% { transform: translateX(150%) skewX(-20deg); } /* Wait */
+}
+
+.animate-sacred-shimmer {
+  animation: sacred-shimmer 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Gradient Animation */
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.sacred-bg-animate {
+  background-size: 400% 400%;
+  animation: gradient-shift 30s ease infinite;
+}
+
+/* Entry Gradient: Cream -> Warm Gold -> Soft Rose */
+.sacred-entry-gradient {
+  background-image: linear-gradient(-45deg, #FDFBF7, #FFF0F0, #F9EDC3, #FDFBF7);
+}
+
+/* Twilight Gradient: Warm Dark */
+.sacred-twilight-gradient {
+  background-image: linear-gradient(-45deg, #1C1917, #292524, #3E2D2B);
+  background-size: 200% 200%;
+}
+
+/* Input Glow Focus */
+.sacred-input {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(230, 182, 92, 0.2);
+}
+.sacred-input:focus {
+  border-color: #E6B65C;
+  box-shadow: 0 0 25px rgba(230, 182, 92, 0.15);
+  background-color: rgba(255, 255, 255, 0.7);
+}
+
+/* Divine Glow Utils */
+.divine-glow {
+  box-shadow: 0 0 30px rgba(230, 182, 92, 0.15);
+}
+
+.divine-text-glow {
+  text-shadow: 0 0 20px rgba(230, 182, 92, 0.2);
+}
